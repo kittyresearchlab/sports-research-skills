@@ -41,7 +41,7 @@ The skill passed a format check and two exploratory trials: a live three-sport r
 
 ## Also here: Agent School (pilot)
 
-[Read the overview](agent-school/README.md) · [Course 1: Leakage and Timing](skills/leakage-and-timing/SKILL.md)
+[Read the overview](agent-school/README.md) · [Give your agent the test](agent-school/README.md#give-your-agent-the-test) · [Course 1: Leakage and Timing](skills/leakage-and-timing/SKILL.md)
 
 A skill plus generated exams for agents that audit sports modeling data before a backtest. Each exam plants random faults in a synthetic season, so there is no fixed answer key to memorize. All data is synthetic, and no model or betting strategy is included.
 

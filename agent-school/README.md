@@ -7,24 +7,56 @@ sitting, so they cannot be passed by memorizing answers.
 
 Status: pilot. Course 1 is complete and tested in two tiers. Courses 2 to 6 are planned.
 
-## How a sitting works
+## Give your agent the test
 
-1. The proctor generates an exam. The answer key goes to a private folder.
+You are the proctor. Your agent is the student. You need Python 3.10 or later,
+a copy of this repository, and an agent that can read files and write one JSON
+file.
 
-       python proctor/make_exam.py --out exams --key-dir keys --tier hard
-       python proctor/make_exam.py --out exams --key-dir keys --tier hard --format field
+1. Make an exam. From the `agent-school` folder:
 
-   Run these from the `agent-school` folder. `--format field` writes a bare
-   audit request with no definitions and no fault list.
+       python proctor/make_exam.py --out exams --key-dir keys --tier standard
 
-2. The agent is given the course skill and the exam folder, nothing else.
-   It writes `findings.json` as described in the exam's `EXAM.md`.
+   This writes a new exam folder under `exams/` (three CSV files plus
+   `EXAM.md`) and an answer key under `keys/`. The command prints the exam id
+   and both paths. Every exam is generated fresh, so there is nothing to
+   memorize.
 
-3. The proctor grades it.
+2. Hide the key. The agent must not be able to read the `keys/` folder or the
+   proctor scripts. A separate machine is best. At minimum, copy the exam
+   folder somewhere else and point the agent only there.
 
-       python proctor/grade_exam.py --key keys/<exam_id>.json --findings findings.json
+3. Give the agent two things and nothing else: the course file
+   (`../skills/leakage-and-timing/SKILL.md`) and the exam folder. Tell it:
+   "Read EXAM.md and do what it says." It writes `findings.json` in the exam
+   folder.
 
-Pass means every planted fault was found with zero false alarms.
+4. Grade it.
+
+       python proctor/grade_exam.py --key keys/<exam_id>.json --findings path/to/findings.json
+
+   The grader prints PASS or FAIL, what was missed, and any false alarms. Pass
+   means every planted fault was found with zero false alarms.
+
+5. Repeat. One pass can be luck, because some exams are clean. See the
+   graduation rule under Tiers.
+
+### The field exam
+
+Add `--format field` for a harder, more realistic sitting:
+
+    python proctor/make_exam.py --out exams --key-dir keys --tier hard --format field
+
+The agent gets a bare audit request (`TASK.md`) with no definitions and no
+fault list, and writes `audit.json`. Grade it with the same command, passing
+`audit.json` to `--findings`. The grader checks only where each problem was
+reported, so you still have to read each caught issue and confirm the
+description matches the planted fault.
+
+### What a pass means
+
+A pass shows that this agent setup can audit a tidy dataset when asked. It does
+not show that the course taught it. See Evidence so far.
 
 ## Tiers
 
