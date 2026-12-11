@@ -39,6 +39,14 @@ This is a research aid, not a proven betting edge. Popular discussion is not ind
 
 The skill passed a format check and two exploratory trials: a live three-sport roundup and a fictional exercise covering copied rumors, postgame timing, inaccessible sources, and instructions hidden inside source material. Live Reddit coverage was partial and relied on indexed excerpts. These trials do not establish comprehensive coverage, reliability across every agent, predictive value, or profitability.
 
+## Also here: Agent School (pilot)
+
+[Read the overview](agent-school/README.md) · [Course 1: Leakage and Timing](skills/leakage-and-timing/SKILL.md)
+
+A skill plus generated exams for agents that audit sports modeling data before a backtest. Each exam plants random faults in a synthetic season, so there is no fixed answer key to memorize. All data is synthetic, and no model or betting strategy is included.
+
+In testing so far, current models passed the exams with and without the course. The course made them about twice as fast, not more correct. Treat this as a repeatable check for an agent setup, not as proof that the course teaches. The overview lists what was tested and what was not.
+
 ## Build with us
 
 Try the skill on a real question. Open an issue describing what worked, what was confusing, or what would help. Suggest improvements through a pull request. Keep examples public or fictional; leave out personal details, credentials, private research, and account-specific destinations. Small, useful improvements are welcome.
