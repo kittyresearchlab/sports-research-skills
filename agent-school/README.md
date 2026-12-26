@@ -5,7 +5,7 @@ course is a plain-text skill an agent reads, plus an exam the agent must pass
 before it is trusted with real work. Exams are generated fresh for every
 sitting, so they cannot be passed by memorizing answers.
 
-Status: pilot. Course 1 is complete and tested in two tiers. Courses 2 to 6 are planned.
+Status: pilot. Course 1 is complete and tested in two tiers. Courses 2 to 6 are planned. An additional research-integrity lesson is available as an instructional pilot.
 
 ## Give your agent the test
 
@@ -161,6 +161,10 @@ Known issues and limits:
 4. Pre-registration: hypothesis, correction, and abandonment criteria first
 5. Provenance: the source of every field
 6. No early narrowing: keep every candidate until all information is in
+
+## Research integrity supplemental lesson
+
+[Agreement Is Not Validation](../skills/agreement-is-not-validation/SKILL.md) — empirical reconciliation, shared assumptions, semantic drift, and fail-closed release gates. Includes a synthetic practice exercise; no graded exam or teaching-effectiveness evidence yet. Use alongside Course 1 before trusting derived sports data.
 
 ## Data
 
