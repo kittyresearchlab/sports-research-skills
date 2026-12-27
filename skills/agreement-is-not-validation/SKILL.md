@@ -13,9 +13,9 @@ Distinguish implementation agreement from empirical validity. Two agents using t
 
 ## Case study: a silent shot-parser failure
 
-An internal research incident reported in December 2026 illustrates the risk. A play-by-play rule recognized made shots using the word "makes". Historical ESPN descriptions used "made" and "missed" instead; the reported wording transition occurred in mid-December 2025. The rule silently classified every shot as a miss across a reported 2,151 games. Two agents produced nearly identical implementations. The box-score reconciliation exposed the error.
+An internal research incident reported in December 2026 illustrates the risk. A play-by-play rule recognized made shots using the word "makes". Older descriptions in the same public feed used "made" and "missed" instead; the wording had changed partway through the archive. The rule silently classified every shot as a miss across a large block of games. Two agents produced nearly identical implementations. The box-score reconciliation exposed the error.
 
-The count and transition date are reported by the researcher, not independently verified for this lesson. No raw proprietary research data is included. The general failure mechanism is testable without those details.
+The scale and timing are reported by the researcher, not independently verified for this lesson, and are left out here. No raw proprietary research data is included. The general failure mechanism is testable without those details.
 
 ## Required protocol
 
@@ -26,7 +26,7 @@ The count and transition date are reported by the researcher, not independently 
 5. Fail closed: quarantine missing, incomplete, inconsistent or unreconciled games and block publication of affected downstream features. Report coverage and excluded games. Preserve prior verified outputs rather than replacing them with invalid results.
 6. Test historical fixtures across wording eras, dates, providers and event types. Include made/makes, missed/misses, unknown descriptions, negation, corrections, duplicates, and non-shot events. Test both clean and faulty games.
 7. If an error is discovered, establish its affected scope, trace dependent features and artifacts, invalidate impacted results, rebuild from preserved raw inputs, and rerun validation before claiming recovery.
-8. Have a reviewer challenge the specification and design counterexamples before seeing the first implementation. Where feasible use a genuinely separate reference source or method. An ESPN box score can independently constrain an ESPN play-by-play parser, but both may share upstream errors.
+8. Have a reviewer challenge the specification and design counterexamples before seeing the first implementation. Where feasible use a genuinely separate reference source or method. A box score from the same provider can independently constrain a play-by-play parser, but both may share upstream errors.
 
 ## Release evidence
 

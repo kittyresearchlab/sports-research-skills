@@ -83,7 +83,11 @@ least have no file access to the proctor's folders.
 
 ## Layout
 
-    ../skills/leakage-and-timing/SKILL.md    what the agent studies
+    ../skills/leakage-and-timing/SKILL.md    what the agent studies (Course 1, has an exam)
+    ../skills/lab-house-rules/SKILL.md       working rules, read at the start of every job
+    ../skills/reviewing-a-result/SKILL.md    for reviewer agents
+    ../skills/hindsight-labels/SKILL.md      field note
+    ENROLLMENT.md                            enrolling an agent and keeping the roster
     proctor/make_exam.py                     exam generator (random faults, two tiers, two formats)
     proctor/grade_exam.py                    grader
 
@@ -162,9 +166,18 @@ Known issues and limits:
 5. Provenance: the source of every field
 6. No early narrowing: keep every candidate until all information is in
 
-## Research integrity supplemental lesson
+## Supplemental lessons and field notes
 
-[Agreement Is Not Validation](../skills/agreement-is-not-validation/SKILL.md) — empirical reconciliation, shared assumptions, semantic drift, and fail-closed release gates. Includes a synthetic practice exercise; no graded exam or teaching-effectiveness evidence yet. Use alongside Course 1 before trusting derived sports data.
+None of these has a graded exam or teaching-effectiveness evidence yet.
+
+- [Lab House Rules](../skills/lab-house-rules/SKILL.md): the working rules an agent reads at the start of every job. Stay in your lane, rules before data, one deciding measure, a yardstick for luck, explore then confirm once, label every claim.
+- [Reviewing a Result](../skills/reviewing-a-result/SKILL.md): how a reviewer agent checks a rule file and a finished result. Read-only, every row, recompute everything, say whether each fault matters for describing or for predicting.
+- [Agreement Is Not Validation](../skills/agreement-is-not-validation/SKILL.md): empirical reconciliation, shared assumptions, semantic drift, and fail-closed release gates. Includes a synthetic practice exercise. Use alongside Course 1 before trusting derived sports data.
+- [Hindsight Labels](../skills/hindsight-labels/SKILL.md): field note on labels such as "top scorer" built from the whole season. Fine for describing, a fault for predicting.
+
+## Enrollment and roster
+
+Agents do not stay trained between jobs. See [Enrollment and roster](ENROLLMENT.md) for how to enroll an agent at the start of a job, how to ask for proof of reading, and how the lab keeps the record.
 
 ## Data
 

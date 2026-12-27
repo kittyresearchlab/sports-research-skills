@@ -47,6 +47,8 @@ A skill plus generated exams for agents that audit sports modeling data before a
 
 In testing so far, current models passed the exams with and without the course. The course made them about twice as fast, not more correct. Treat this as a repeatable check for an agent setup, not as proof that the course teaches. The overview lists what was tested and what was not.
 
+New in the pilot: [Lab House Rules](skills/lab-house-rules/SKILL.md), [Reviewing a Result](skills/reviewing-a-result/SKILL.md), a field note on [Hindsight Labels](skills/hindsight-labels/SKILL.md), and [Enrollment and roster](agent-school/ENROLLMENT.md). These are reading material with practice exercises. None has a graded exam yet, and none is shown to make an agent more correct.
+
 ## Build with us
 
 Try the skill on a real question. Open an issue describing what worked, what was confusing, or what would help. Suggest improvements through a pull request. Keep examples public or fictional; leave out personal details, credentials, private research, and account-specific destinations. Small, useful improvements are welcome.
