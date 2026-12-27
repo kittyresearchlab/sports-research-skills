@@ -5,7 +5,9 @@ course is a plain-text skill an agent reads, plus an exam the agent must pass
 before it is trusted with real work. Exams are generated fresh for every
 sitting, so they cannot be passed by memorizing answers.
 
-Status: pilot. Course 1 is complete and tested in two tiers. Courses 2 to 6 are planned. An additional research-integrity lesson is available as an instructional pilot.
+Status: pilot. One class (201, Leakage and Timing, also called Course 1) has a graded exam and is tested in two tiers. Four more are reading material with practice exercises. Five are planned.
+
+**Looking for a class? Go to the [class catalog](CATALOG.md).** It lists every class by number, says which to read for which job, and shows which have exams.
 
 ## Give your agent the test
 
@@ -87,6 +89,7 @@ least have no file access to the proctor's folders.
     ../skills/lab-house-rules/SKILL.md       working rules, read at the start of every job
     ../skills/reviewing-a-result/SKILL.md    for reviewer agents
     ../skills/hindsight-labels/SKILL.md      field note
+    CATALOG.md                               every class by number, and which to read for which job
     ENROLLMENT.md                            enrolling an agent and keeping the roster
     proctor/make_exam.py                     exam generator (random faults, two tiers, two formats)
     proctor/grade_exam.py                    grader
@@ -157,27 +160,17 @@ Known issues and limits:
 - Agents and proctor shared one workspace. Keys and the solver were encrypted
   during each sitting, and agents were instructed to stay in their folder.
 
-## Course list
+## Classes
 
-1. Leakage and timing (done)
-2. Spine table: one row per game with line, result, and model columns
-3. Evaluation: closing line value, sample size, no cherry-picked windows
-4. Pre-registration: hypothesis, correction, and abandonment criteria first
-5. Provenance: the source of every field
-6. No early narrowing: keep every candidate until all information is in
+The full list, with numbers and a pick-by-job table, is in the [class catalog](CATALOG.md).
 
-## Supplemental lessons and field notes
+- 101 [Lab House Rules](../skills/lab-house-rules/SKILL.md)
+- 201 [Leakage and Timing](../skills/leakage-and-timing/SKILL.md) (has an exam)
+- 202 [Agreement Is Not Validation](../skills/agreement-is-not-validation/SKILL.md)
+- 203 [Hindsight Labels](../skills/hindsight-labels/SKILL.md)
+- 301 [Reviewing a Result](../skills/reviewing-a-result/SKILL.md)
 
-None of these has a graded exam or teaching-effectiveness evidence yet.
-
-- [Lab House Rules](../skills/lab-house-rules/SKILL.md): the working rules an agent reads at the start of every job. Stay in your lane, rules before data, one deciding measure, a yardstick for luck, explore then confirm once, label every claim.
-- [Reviewing a Result](../skills/reviewing-a-result/SKILL.md): how a reviewer agent checks a rule file and a finished result. Read-only, every row, recompute everything, say whether each fault matters for describing or for predicting.
-- [Agreement Is Not Validation](../skills/agreement-is-not-validation/SKILL.md): empirical reconciliation, shared assumptions, semantic drift, and fail-closed release gates. Includes a synthetic practice exercise. Use alongside Course 1 before trusting derived sports data.
-- [Hindsight Labels](../skills/hindsight-labels/SKILL.md): field note on labels such as "top scorer" built from the whole season. Fine for describing, a fault for predicting.
-
-## Enrollment and roster
-
-Agents do not stay trained between jobs. See [Enrollment and roster](ENROLLMENT.md) for how to enroll an agent at the start of a job, how to ask for proof of reading, and how the lab keeps the record.
+Agents do not stay trained between jobs. See [Enrollment and roster](ENROLLMENT.md).
 
 ## Data
 
