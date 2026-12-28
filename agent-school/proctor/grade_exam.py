@@ -21,22 +21,37 @@ import sys
 from pathlib import Path
 
 
+def submission_list(submission, name):
+    items = submission.get(name)
+    if not isinstance(items, list):
+        raise ValueError(f"'{name}' must be a list (use [] for a clean dataset)")
+    return items
+
+
+def required_text(item, name):
+    value = item.get(name) if isinstance(item, dict) else None
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"each entry needs a non-empty '{name}' string: {item!r}")
+    return value
+
+
 def as_pairs(items):
     pairs = set()
     for item in items:
-        if not isinstance(item, dict) or "fault" not in item or "target" not in item:
-            raise ValueError(f"each finding needs 'fault' and 'target': {item!r}")
-        pairs.add((str(item["fault"]).strip().lower(), str(item["target"]).strip().lower()))
+        fault = required_text(item, "fault").strip().lower()
+        target = required_text(item, "target").strip().lower()
+        pairs.add((fault, target))
     return pairs
 
 
 def grade_field(key, submission):
     planted = {str(f["target"]).lower(): f["fault"] for f in key["faults"]}
     described = {}
-    for item in submission.get("issues", []):
-        if not isinstance(item, dict) or "where" not in item:
-            raise ValueError(f"each issue needs 'where': {item!r}")
-        described[str(item["where"]).strip().lower()] = str(item.get("problem", ""))
+    for item in submission_list(submission, "issues"):
+        where = required_text(item, "where").strip().lower()
+        if where in described:
+            raise ValueError(f"list only one issue per location: {where!r}")
+        described[where] = required_text(item, "problem")
     missed = sorted(set(planted) - set(described))
     false_alarms = sorted(set(described) - set(planted))
     return {
@@ -58,7 +73,7 @@ def grade(key, submission):
     if key.get("format") == "field":
         return grade_field(key, submission)
     planted = as_pairs(key["faults"])
-    found = as_pairs(submission.get("findings", []))
+    found = as_pairs(submission_list(submission, "findings"))
     missed = sorted(planted - found)
     false_alarms = sorted(found - planted)
     return {

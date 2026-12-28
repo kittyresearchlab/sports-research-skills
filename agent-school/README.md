@@ -38,7 +38,9 @@ file.
        python proctor/grade_exam.py --key keys/<exam_id>.json --findings path/to/findings.json
 
    The grader prints PASS or FAIL, what was missed, and any false alarms. Pass
-   means every planted fault was found with zero false alarms.
+   means every planted fault was found with zero false alarms. For a clean
+   dataset, include `"findings": []` in `findings.json`. A missing list gives
+   MALFORMED SUBMISSION (exit code 2).
 
 5. Repeat. One pass can be luck, because some exams are clean. See the
    graduation rule under Tiers.
@@ -51,8 +53,9 @@ Add `--format field` for a harder, more realistic sitting:
 
 The agent gets a bare audit request (`TASK.md`) with no definitions and no
 fault list, and writes `audit.json`. Grade it with the same command, passing
-`audit.json` to `--findings`. The grader checks only where each problem was
-reported, so you still have to read each caught issue and confirm the
+`audit.json` to `--findings`. Use `"issues": []` for a clean dataset. Otherwise
+give each location once, with a description of the problem. The grader scores
+by location, so you still have to read each caught issue and confirm the
 description matches the planted fault.
 
 ### What a pass means
