@@ -2,6 +2,15 @@
 
 Useful AI research skills to try, adapt, and improve together. Keep the thinking curious, the sources traceable, and the workflow flexible.
 
+## Find what you need
+
+| I want to... | Go to |
+|---|---|
+| Find a class for my agent | [Agent School class catalog](agent-school/CATALOG.md) |
+| Give my agent an exam | [Give your agent the test](agent-school/README.md#give-your-agent-the-test) |
+| Start an agent on a job the right way | [Enrollment and roster](agent-school/ENROLLMENT.md) |
+| Turn Reddit sports threads into a sourced digest | [Reddit Sports Research](skills/reddit-sports-research/SKILL.md) |
+
 ## Start here: Reddit Sports Research
 
 [Read the skill](skills/reddit-sports-research/SKILL.md) · [Example prompts](skills/reddit-sports-research/references/examples.md) · [Research record format](skills/reddit-sports-research/references/research-records.md)
@@ -41,11 +50,13 @@ The skill passed a format check and two exploratory trials: a live three-sport r
 
 ## Also here: Agent School (pilot)
 
-[Read the overview](agent-school/README.md) · [Give your agent the test](agent-school/README.md#give-your-agent-the-test) · [Course 1: Leakage and Timing](skills/leakage-and-timing/SKILL.md)
+[Read the overview](agent-school/README.md) · [Give your agent the test](agent-school/README.md#give-your-agent-the-test) · [Class catalog](agent-school/CATALOG.md) · [201: Leakage and Timing](skills/leakage-and-timing/SKILL.md)
 
 A skill plus generated exams for agents that audit sports modeling data before a backtest. Each exam plants random faults in a synthetic season, so there is no fixed answer key to memorize. All data is synthetic, and no model or betting strategy is included.
 
 In testing so far, current models passed the exams with and without the course. The course made them about twice as fast, not more correct. Treat this as a repeatable check for an agent setup, not as proof that the course teaches. The overview lists what was tested and what was not.
+
+Classes are numbered and listed in the [class catalog](agent-school/CATALOG.md): 101 Lab House Rules, 201 Leakage and Timing, 202 Agreement Is Not Validation, 203 Hindsight Labels, 301 Reviewing a Result. Only 201 has a graded exam so far.
 
 ## Build with us
 
