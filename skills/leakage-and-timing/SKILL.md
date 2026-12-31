@@ -82,6 +82,46 @@ The right test asks whether the feature predicts what the market missed:
 A real edge shows up as a small residual correlation, a few hundredths. A large
 one means the feature has seen the result.
 
+## A sixth check, outside the five: the line itself is sane
+
+The five checks find values that arrived too late or know the result. They do
+not find a line that was stored wrong at the source: the wrong team named as
+the favorite, a flipped sign, a number from another game. That is not a leak.
+It is bad data, and it matters because a wrong line creates extreme values that
+look exactly like an edge. Any side that "disagrees with the line by 20 points"
+will cover at a high rate when the line is simply wrong.
+
+Run this after the five checks, before any result is read:
+
+1. Build your own estimate of the home margin for every game from results
+   only, using prior games only. A plain rating is enough. It does not need to
+   be good. It needs to be independent of the stored line.
+2. The market's expected home margin is `-close_line`. Compute
+   `gap = estimate + close_line` for each game.
+3. Fix a threshold before you look. 12 points is a reasonable default for
+   college basketball. List every game with an absolute gap at or above it.
+   Report the count by season and show the largest rows.
+4. Where the source stores the line twice (two fields, two providers, text and
+   number), count the games where the copies differ by more than 1 point.
+5. Report every result twice: with the listed games in, and with them out. If
+   the conclusion changes between the two, the finding is the suspect lines,
+   not an edge.
+
+Rules for handling what you find:
+
+- Do not repair a line by flipping its sign yourself. If the source text and
+  number agree with each other, the error is upstream and you cannot know the
+  true line. List it and exclude it.
+- Set the exclusion rule before reading outcomes, and say that it also removes
+  some real large gaps.
+- State the limit: this catches large errors only. A wrong favorite on a small
+  spread produces a small gap and stays in the data.
+- If you had to look at final scores to diagnose a listed game, disclose how
+  many and which seasons.
+
+Report this under the name `suspect line`, separate from the five fault names.
+It is not part of the exam. On an exam dataset, do not report it as a fault.
+
 ## Telling a window fault from a result leak
 
 A rolling stat with the current game in its window also carries the result, so
@@ -109,6 +149,8 @@ still predicts the residual.
 - Clearing a leaked feature because its raw correlation is below the closing line.
 - Calling a rolling-window fault a result leak, or the reverse.
 - Stopping after the first fault. Datasets often have more than one.
+- Treating a huge gap against the line as a signal before checking whether the
+  line is simply wrong.
 
 ## Exam
 

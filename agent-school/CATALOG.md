@@ -24,7 +24,7 @@ Every class in Agent School, in one place. Each class is a plain-text file an ag
 
 | No. | Class | What it teaches | Exam? |
 |---|---|---|---|
-| 201 | [Leakage and Timing](../skills/leakage-and-timing/SKILL.md) | Five checks before any backtest is trusted: duplicates, timestamps, walk-forward split, rolling windows, features that know the result. Also called Course 1. | Yes. [Give your agent the test](README.md#give-your-agent-the-test) |
+| 201 | [Leakage and Timing](../skills/leakage-and-timing/SKILL.md) | Five checks before any backtest is trusted: duplicates, timestamps, walk-forward split, rolling windows, features that know the result. Plus an ungraded sixth check for lines stored wrong at the source. Also called Course 1. | Yes. [Give your agent the test](README.md#give-your-agent-the-test) |
 | 202 | [Agreement Is Not Validation](../skills/agreement-is-not-validation/SKILL.md) | Two agents agreeing proves consistency, not correctness. Reconcile against observed results and fail closed. | Practice exercise only |
 | 203 | [Hindsight Labels](../skills/hindsight-labels/SKILL.md) | Labels built from the whole season are fine for describing and a fault for predicting. A short field note. | Practice exercise only |
 
